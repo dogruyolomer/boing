@@ -1,0 +1,97 @@
+STEP file,Part,Function,Estimated mass (g)
+01_Rear_Frame.step,Rear Frame,Joins the side rails and supports the electronics tray.,12.2277
+01_Front_Frame.step,Front Frame,Ties the front ends of the rails together to stiffen the chassis.,7.176806
+01_Left_Frame_Rail.step,Left Frame Rail,Connects the front and rear crossmembers on the left.,10.2699
+01_Right_Frame_Rail.step,Right Frame Rail,Connects the front and rear crossmembers on the right.,10.2089
+02_Left_Bearing_Housing.step,Left Bearing Housing,Holds both bearings for the passive wheel axle.,9.6732
+02_Left_608ZZ_Bearing_A.step,Left 608ZZ Bearing A,Supports the passive axle while allowing it to rotate.,12.0
+02_Left_608ZZ_Bearing_B.step,Left 608ZZ Bearing B,Provides a second support point to limit shaft bending.,12.0
+02_Right_Bearing_Housing.step,Right Bearing Housing,Locates the bearings for the driven wheel axle.,9.8154
+02_Right_608ZZ_Bearing_A.step,Right 608ZZ Bearing A,Supports the driven axle and reduces friction.,12.0
+02_Right_608ZZ_Bearing_B.step,Right 608ZZ Bearing B,Keeps the driven axle aligned under load.,12.0
+02_Pawl_Housing.step,Pawl Housing,Locates the pawl pivot relative to the ratchet wheel.,0.1731
+02_Ratchet_Pawl.step,Ratchet Pawl,Slides over the teeth in one direction and blocks reverse motion.,0.504
+02_Pawl_Pivot_Pin.step,Pawl Pivot Pin,Lets the pawl swing as each tooth passes.,0.662
+02_Pawl_Stop.step,Pawl Stop,Limits pawl travel.,0.0878
+02_Pawl_Spring.step,Pawl Spring,Pushes the pawl back into engagement.,0.35
+02_Ratchet_Wheel.step,Ratchet Wheel,Restricts the left axle to one direction. Tire slip is still possible.,8.4282
+02_Motor_1_JGA25-370.step,Motor 1 JGA25-370,A geared DC motor drives the right wheel and generates reaction torque for recovery. The voltage variant is unconfirmed.,90.0
+02_Motor_1_Mount.step,Motor 1 Mount,Transfers reaction torque from the motor housing to the chassis.,7.9792
+02_Motor_1_Coupling.step,Motor 1 Coupling,Connects the gearbox output to the right axle.,4.9369
+02_Left_Axle.step,Left Axle,Supports the passive wheel and turns with the ratchet.,13.07135
+03_Left_Passive_Wheel.step,Left Passive Wheel,Supports the chassis. Its curved spokes are designed to flex on impact.,35.1901
+02_Right_Axle.step,Right Axle,Transmits drive torque to the right wheel.,14.97
+03_Right_Drive_Wheel.step,Right Drive Wheel,Applies traction to turn the robot and help it recover.,35.1901
+04_Left_Pivot_Support.step,Left Pivot Support,Connects the left tilt bearing to the chassis.,7.3521
+04_Left_688ZZ_Bearing.step,Left 688ZZ Bearing,Supports the left tilt shaft.,3.0
+04_Right_Pivot_Support.step,Right Pivot Support,Connects the right tilt bearing to the chassis.,7.0219
+04_Right_688ZZ_Bearing.step,Right 688ZZ Bearing,Supports the right tilt shaft.,3.0
+04_Motor_2_TowerPro_MG996R.step,Motor 2 TowerPro MG996R,This 180° position servo tilts the spring and piston assembly. The mechanism limits commands to ±30°.,55.0
+04_Motor_2_Mount.step,Motor 2 Mount,Holds the servo housing stationary as the horn rotates.,4.4972
+04_Motor_2_Stop_Tab.step,Motor 2 Stop Tab,Contacts the fixed stops to limit tilt.,0.5247
+04_Motor_2_Negative_Stop.step,Motor 2 Negative Stop,Limits negative tilt to 30°.,0.1117
+04_Motor_2_Positive_Stop.step,Motor 2 Positive Stop,Limits positive tilt to 30°.,0.1117
+05_Servo_Horn.step,Servo Horn,Transfers servo rotation to the left pivot shaft.,1.40343
+05_Left_Pivot_Shaft.step,Left Pivot Shaft,Transmits servo torque to the tilt frame.,9.377
+05_Left_Side_Arm.step,Left Side Arm,Links the left pivot to the spring assembly.,6.82144
+05_Left_Guide_Rod.step,Left Guide Rod,Guides the sliding plate along the spring axis.,10.4811
+05_Right_Pivot_Shaft.step,Right Pivot Shaft,Supports the opposite end of the tilt axis.,8.864
+05_Right_Side_Arm.step,Right Side Arm,Links the right pivot to the spring assembly.,6.8504
+05_Right_Guide_Rod.step,Right Guide Rod,Keeps the sliding plate aligned with the spring.,10.4811
+05_Upper_Spring_Plate.step,Upper Spring Plate,Supports the fixed end of the spring and carries its reaction force.,7.0916
+05_Lower_Guide_Plate.step,Lower Guide Plate,Spaces the guide rods and lets the piston pass through.,6.5202
+06_Sliding_Plate.step,Sliding Plate,Links the rack and piston to the moving end of the spring.,4.86994
+06_Left_Linear_Bushing.step,Left Linear Bushing,Guides the plate along the left rod.,1.888
+06_Right_Linear_Bushing.step,Right Linear Bushing,Guides the plate along the right rod.,1.888
+06_Piston.step,Piston,Extends as the spring expands. Ground reaction at its tip lifts the robot.,8.42683
+06_Compression_Spring.step,Compression Spring,"Stores energy during winding. At full stroke, about 1.07 J is available above the 2.5 mm preload.",9.69
+07_Gear_Rack.step,Gear Rack,Converts pinion rotation into linear motion to lift the sliding plate.,24.74285
+07_Motor_3_C_Bracket.step,Motor 3 C Bracket,Keeps the winding motor aligned with the pinion.,18.437143
+07_Partial_Pinion.step,Partial Pinion,The toothed sector lifts the rack. The gap releases the piston.,17.73813
+07_Motor_3_Pinion_Shaft.step,Motor 3 Pinion Shaft,Drives the pinion and reference cam.,7.77434
+07_Motor_3_JGY-370-1285.step,Motor 3 JGY-370-1285,"A 12 V, 10 rpm worm gear DC motor turns the partial pinion to compress the spring.",150.0
+09_S1_Armed_Switch.step,S1 Armed Switch,Signals when the sliding plate reaches the upper sensing position.,2.0
+09_S1_Mount.step,S1 Mount,Locates the upper limit switch.,0.4115
+09_S2_Extension_Switch.step,S2 Extension Switch,Signals when the piston approaches full extension.,2.0
+09_S2_Mount.step,S2 Mount,Locates the lower limit switch.,0.4115
+09_S3_Cycle_Switch.step,S3 Cycle Switch,The shaft cam actuates this switch once per revolution.,2.0
+09_S3_Mount.step,S3 Mount,Positions the cycle switch in the cam path.,0.5047
+07_Outer_Pinion_Support.step,Outer Pinion Support,Supports the shaft against lateral loads from the rack.,6.46761
+07_Pinion_Bushing.step,Pinion Bushing,Centers the pinion shaft and reduces friction.,2.158
+07_Motor_3_Coupling.step,Motor 3 Coupling,Connects the gearbox output to the pinion shaft.,1.7625
+09_S3_Reference_Cam.step,S3 Reference Cam,Triggers the cycle switch once per shaft revolution.,0.37576
+06_Spring_Guard.step,Spring Guard,Limits contact with the moving spring.,2.9943
+06_Left_Travel_Stop.step,Left Travel Stop,Limits travel of the sliding plate on the left.,2.112
+06_Right_Travel_Stop.step,Right Travel Stop,Limits travel of the sliding plate on the right.,2.112
+06_Left_Bumper.step,Left Bumper,Cushions the left side at the end of the stroke.,0.01
+06_Right_Bumper.step,Right Bumper,Cushions the right side at the end of the stroke.,0.01
+08_Rear_Electronics_Tray.step,Rear Electronics Tray,Carries the battery and power electronics.,44.477102
+08_Upper_Electronics_Deck.step,Upper Electronics Deck,Supports the control electronics above the power stage.,18.932068
+08_3S_LiPo_Battery.step,3S LiPo Battery,Supplies the drive and control circuits.,100.0
+08_6V_UBEC.step,6V UBEC,Steps the pack voltage down to 6 V for the servo. Check the wheel motor voltage before wiring.,24.0
+08_LM2596_DC-DC_Converter.step,LM2596 DC-DC Converter,Provides a 5 V supply for the ESP32 development board.,15.0
+08_Circuit_Board.step,Circuit Board,Provides an insulating base for the control components.,18.0
+08_ESP32_Controller.step,ESP32 Controller,The proposed controller reads sensors and sends motor commands.,25.0
+08_DRV8871_Motor_Driver.step,DRV8871 Motor Driver,Drives Motor 3 from the controller signals.,6.0
+08_TB6612FNG_Motor_Driver.step,TB6612FNG Motor Driver,Controls the speed and direction of Motor 1.,5.0
+08_MPU-6050_IMU.step,MPU-6050 IMU,Measures acceleration and angular velocity on three axes. Recovery uses ideal simulated orientation and angular velocity.,3.0
+08_Passive_Components.step,Passive Components,"Represent filtering, voltage division and input bias networks.",10.0
+08_Fuse.step,Fuse,Interrupts the supply if current exceeds its rating.,10.0
+08_SW1_Main_Switch.step,SW1 Main Switch,Connects or disconnects the battery.,8.0
+08_SW2_Motor_Switch.step,SW2 Motor Switch,Isolates motor power while keeping the controller powered.,8.0
+08_Terminal_Block.step,Terminal Block,Secures wires at the board connections.,8.0
+03_Right_Tire.step,Right Tire,Provides traction on the driven side. Outer diameter is 198 mm.,25.446744
+03_Left_Tire.step,Left Tire,Contacts the ground on the passive side. Outer diameter is 198 mm.,25.446744
+06_Piston_Tip.step,Piston Tip,Transfers ground reaction to the piston and cushions contact.,0.557
+07_Left_Rack_Screw_2mm.step,Left Rack Screw 2mm,Fastens the left rack tab to the sliding plate.,0.12157
+07_Right_Rack_Screw_2mm.step,Right Rack Screw 2mm,Fastens the right rack tab to the sliding plate.,0.12157
+06_Piston_Pin.step,Piston Pin,Secures the piston to the sliding plate and carries axial load.,0.54255
+05_Servo_Horn_Pin.step,Servo Horn Pin,Prevents the horn from slipping on the shaft.,0.19065
+05_Side_Arm_Pin.step,Side Arm Pin,Transfers torque from the pivot shaft to the side arm.,0.31003
+09_S1_Plunger.step,S1 Plunger,Transfers sliding plate contact to the upper limit switch.,0.02131
+09_S2_Plunger.step,S2 Plunger,Transfers end-of-stroke contact to the lower limit switch.,0.02131
+07_HF0612_One-Way_Clutch.step,HF0612 One-Way Clutch,Allows winding and resists reverse pinion rotation under spring load.,2.83
+07_Pinion_Pin.step,Pinion Pin,Locks the pinion to the shaft.,0.34526
+09_Cam_Pin.step,Cam Pin,Fixes the angular position of the cam.,0.10419
+02_Ratchet_Pin.step,Ratchet Pin,Locks the ratchet wheel to the left axle.,0.26832
+09_S3_Plunger.step,S3 Plunger,Transfers cam contact to the cycle switch.,0.03625
