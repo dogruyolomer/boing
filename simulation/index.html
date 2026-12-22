@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omerhub · boing</title>
+<link href="style.css" rel="stylesheet">
+<header><strong>omer<b>hub</b></strong><span>boing</span><small id="ready">Loading…</small><button id="intro">Intro</button><button id="info">Model notes</button></header>
+<main class="live"><section>
+<div id="view">
+<nav id="cams"><button class="on">3D</button><button>Front</button><button>Side</button><button>Top</button><button>Follow</button></nav>
+<div id="cmLabel">Center of mass</div><div id="hud">boing</div><div id="tag"></div>
+<div id="caption"><b id="ct"></b><span id="cs"></span></div>
+<div id="tools"><select id="focus"><option>Assembly</option><option>Motor 1 · Drive</option><option>Motor 2 · Tilt</option><option>Motor 3 · Loading</option><option>Piston</option><option>Electronics</option><option>Sensors</option></select><select id="component" aria-label="Select part"></select><button id="explode">Explode</button><button id="com" class="on">Center of mass</button><button id="fit">Fit</button></div>
+</div>
+<footer id="deck"><div class="row"><button id="freeze">Pause</button><select id="rate"><option value="1">1×</option><option value=".5">0.5×</option><option value=".15">0.15×</option></select><span id="stamp"></span><button id="upright" title="Attempt recovery using the motors and spring loading">Recover · R</button><button id="flip" title="Start a new session with a 180° body pitch">Start inverted</button><button id="origin">Reset</button></div><div class="plotTitle"><b>Center of mass · height above ground</b><span id="mm"></span></div><canvas id="strip"></canvas></footer><footer id="labfoot"><div class="row"><button id="reset">Rewind</button><button id="play">Play</button><input aria-label="Test time" type="range" id="time" min="0" value="0"><output id="clock">0 ms</output><select id="speed"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
+<div class="plotTitle"><b>Jump height</b><span id="height"></span><span>mm</span></div><canvas id="plot"></canvas></footer>
+</section>
+<aside id="remote">
+<h3>Live controls</h3>
+<div id="controls"></div>
+<div class="row"><button id="load">Load · E</button><button id="hold">Hold · Q</button><button id="fire">Release · F</button></div>
+<button id="jump">Jump &nbsp; · &nbsp; Space</button>
+<label><input type="checkbox" id="rearm" checked> Reload after landing</label>
+<label><input type="checkbox" id="repeat"> Repeat jumps</label>
+<label><input type="checkbox" id="imu"> Auto-recover with IMU</label><label class="assist"><input type="checkbox" id="assist"><b>Stabilize body</b><small class="normal">MuJoCo physics · No external torque assist.</small><small class="warn">External assist · Adds artificial torque. Inactive during flight.</small></label>
+<div id="help"></div><h3 id="count">Jump results</h3>
+<div id="tele"></div><div id="historyBar"><button id="historyBtn">Jump history <b id="historyN">0</b></button><button id="logcsv">Export CSV</button></div>
+</aside>
+<aside id="lab">
+<h3>Test settings</h3>
+<div id="params"></div>
+<label><input type="checkbox" id="drive"> Test Motor 1 steering</label>
+<label><input type="checkbox" id="full"> Load spring with Motor 3</label>
+<label><input type="checkbox" id="land"> Motor 2 target in flight +26°</label>
+<button id="go" disabled>Run test</button>
+<h3 id="result">Results</h3>
+<div id="stats">Choose settings and run the test.</div>
+<div class="row"><button id="csv">Export CSV</button><button id="sweep">Sweep 61 angles</button></div>
+<p id="msg"></p>
+</aside></main>
+<dialog id="shots" aria-labelledby="historyTitle">
+<div class="bar"><div><h2 id="historyTitle">Jump history</h2><div id="summary"></div></div><button id="saveCSV">Export CSV</button><button id="clearShots">Clear history</button><button id="closeShots" aria-label="Close">Close ×</button></div>
+<p>Select a jump for details. ΔX and ΔY use world coordinates. Forward is signed relative to the release heading. Horizontal distance is measured from release to first landing. Jump height is the rise of the center of mass. Spring energy excludes preload energy. Ideal rise assumes lossless vertical motion.</p>
+<div id="entries"></div></dialog>
+<dialog id="notes"><button onclick="notes.close()" style="float:right">Close</button><h2>How to use boing</h2>
+<p><b>Drive and aim.</b> Hold A or D to turn the right wheel. X brakes. W and S adjust spring tilt by one degree. Use the sliders to set winding speed, stroke and ground friction. Press Space to load and jump, or step through the cycle with E to load, Q to hold and F to release.</p>
+<p><b>Inspect the assembly.</b> Click a part or choose one from the list to see its function, CAD name and estimated mass. Use Explode to separate the parts. Drag to orbit and scroll to zoom. Front and Side align once, then you can rotate freely. C cycles through views.</p>
+<p><b>Run a test.</b> P pauses or resumes. R attempts motor recovery. Start inverted opens a new session. IMU recovery uses ideal orientation feedback. Stabilize body adds artificial torque outside the jump. Leave it off for unassisted trials. Jump history retains up to 500 results locally and exports CSV.</p>
+<p><b>Physics.</b> MuJoCo computes gravity, contact, joint motion and spring forces. Jump height is the peak rise of the center of mass from release to first landing. The model uses estimated inertia and rigid tires. The results have not been validated against a physical prototype.</p>
+<p>F = kx &nbsp; · &nbsp; ΔE = ½k(x² − x₀²) &nbsp; · &nbsp; h = ΔE/(mg)<br>Here x₀ is preload compression and x is total compression at release. Ideal rise assumes all available energy becomes gravitational potential energy.</p>
+<p>boing is an <a href="https://omerhub.com/" target="_blank" rel="noopener">omerhub.com</a> project. Browse the <a href="https://omerhub.com/projects/" target="_blank" rel="noopener">project portfolio</a> for details or visit the project repository.<br><a href="https://github.com/dogruyolomer/boing" target="_blank" rel="noopener">GitHub ↗ dogruyolomer/boing</a></p>
+<button id="mjcf">MuJoCo model (.xml)</button>
+</dialog>
+<script>if(location.protocol==='file:')document.getElementById('ready').textContent='Loading…'</script>
+<script type="module" src="app.js"></script></html>
